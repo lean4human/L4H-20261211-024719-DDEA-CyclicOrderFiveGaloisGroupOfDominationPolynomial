@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The type allows the empty graph and disconnected graphs. The empty graph itself yields a trivial group and cannot witness order five.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The graph and vertex count are witnesses for the group condition on the polynomial formed from the same graph.",
+      "definitions": "SimpleGraph uses a symmetric, irreflexive adjacency relation, encoding an undirected graph without loops or edge multiplicity.",
+      "dependencies": "Section 4 on page 9 supplies the graph domain, and the frozen target uses Mathlib’s SimpleGraph and Fin types.",
+      "hypotheses": "There is no lower bound on the natural number and no requirement of connectivity, matching the domain of finite simple graphs in Section 4.",
+      "nonvacuity": "The graph domain contains graphs of arbitrary finite order, and a successful witness must satisfy the further group condition.",
+      "quantifiers": "The target ranges existentially over a natural number n and a graph with vertex set Fin n. Every finite vertex set admits such a labeling.",
+      "scope_and_credit": "The quantifier is the one for the order-five case named by Cosme-Álvarez and Zenteno, with arbitrary finite simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set satisfies the condition because there are no outside vertices. The empty set satisfies it exactly when there are no vertices.",
+      "clause": "dominating-sets",
+      "conclusion": "A candidate subset contributes exactly when the displayed predicate holds, in agreement with the paper’s domination condition.",
+      "definitions": "Membership in a finite set expresses whether a vertex lies inside it, and G.Adj expresses the neighbor relation in the selected graph.",
+      "dependencies": "This is the definition in the opening paragraph of Section 4 on page 9. Classical decidability allows the predicate to be used in the finite filter.",
+      "hypotheses": "The tested set contains vertices of Fin n. Only outside vertices are required to have a neighbor inside the set.",
+      "nonvacuity": "For a nonempty graph the full vertex set passes and the empty set fails, so the predicate both admits and excludes candidate subsets.",
+      "quantifiers": "For every vertex outside a given subset there must exist a vertex of that subset adjacent to it. The neighbor may depend on the outside vertex.",
+      "scope_and_credit": "The same definition is used on all components and for every candidate graph. It is part of the source definition and adds no connectedness requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum yields the polynomial one for the empty graph. Keeping the rational zero-root factor has no effect on the splitting field.",
+      "clause": "domination-polynomial",
+      "conclusion": "The finite sum is exactly the whole domination polynomial described in Section 4 and in both language versions of the problem.",
+      "definitions": "Each selected set contributes X to the power of its cardinality, so collecting terms of a given degree yields the paper’s domination count at that degree.",
+      "dependencies": "Section 4 on page 9 supplies the count by cardinality, and Mathlib supplies powersets, finite sums and rational polynomials.",
+      "hypotheses": "The polynomial lies over the rationals. The nonnegative integer subset counts become the corresponding rational coefficients.",
+      "nonvacuity": "The unique full vertex set contributes the leading term with coefficient one, so the polynomial under consideration is nonzero.",
+      "quantifiers": "The powerset of all vertices supplies every subset once, and the domination predicate selects precisely the subsets in the source sum.",
+      "scope_and_credit": "The index runs over dominating sets, with no restriction to minimal sets or to an irreducible factor of the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeating a root adds no field generators, and adjoining a rational root does not enlarge the rational splitting field.",
+      "clause": "rational-splitting-field",
+      "conclusion": "The Lean group is the group of field automorphisms of the entire splitting field that fix the rationals.",
+      "definitions": "Mathlib Polynomial.Gal uses the automorphism group of the splitting field over the coefficient field, as in Section 2.",
+      "dependencies": "Section 2 on page 3 supplies the two definitions, and Polynomial.Gal together with Polynomial over the rationals supplies their Lean expression.",
+      "hypotheses": "The type of the polynomial fixes the base to the rational field. Construction of its splitting field uses all roots of that polynomial.",
+      "nonvacuity": "The nonzero polynomial yields a finite splitting extension. This makes the group order a finite cardinality of genuine field automorphisms.",
+      "quantifiers": "For each witness graph the group is taken for the polynomial formed from all its dominating sets over the rationals.",
+      "scope_and_credit": "The field belongs to the whole domination polynomial. The cited factor theorems have field and group data for their own factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group fails the order equation. The whole-group cyclic cases of orders three and seven have different target cardinalities.",
+      "clause": "cyclic-order-five-existence",
+      "conclusion": "The final conjunction gives the affirmative realization proposition for the specified order-five cyclic group.",
+      "definitions": "A group is isomorphic to the cyclic group of order five precisely when it is cyclic and has cardinality five.",
+      "dependencies": "The source is Section 6 after Corollary 6.2 and Table 1. The target uses Mathlib’s IsCyclic and Nat.card on Polynomial.Gal.",
+      "hypotheses": "There are no conditional premises in the target. In particular, assuming Oboudi’s conjecture is specific to the paper’s obstruction.",
+      "nonvacuity": "The equality to the positive number five certifies finite order and excludes a trivial witness. Cyclicity applies to that same group.",
+      "quantifiers": "The existential quantifiers select one graph and its vertex count, and both final group conditions hold for its same rational polynomial.",
+      "scope_and_credit": "The named open case is credited to Cosme-Álvarez and Zenteno. The order-five witness would also answer the broader Question 4 affirmatively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a disconnected graph witnesses the target, equation 10 and prime extension degree give a component with the same splitting field. The empty graph cannot witness it.",
+      "clause": "graph-and-field-assumptions",
+      "conclusion": "Together the ambient graph and field conditions give the same domain for the existence question as the frozen manuscript and paper.",
+      "definitions": "SimpleGraph supplies the undirected loopless graph with no parallel edges, and the group uses the field generated over the rationals by all roots.",
+      "dependencies": "The graph and rational field definitions appear in Sections 4 and 2 respectively. Equation 10 explains the related connected formulation.",
+      "hypotheses": "The only requirements are finite simple graph data and the stipulated rational splitting-field interpretation. The conjecture supplies no premise here.",
+      "nonvacuity": "The domain includes arbitrary finite vertex counts. The full-set term gives a nonzero polynomial even when the graph has no edges.",
+      "quantifiers": "The vertex count and simple graph are existentially quantified without a connectedness restriction. The base field is fixed in the polynomial type.",
+      "scope_and_credit": "The source ranges over whole domination polynomials. The paper’s separate general question about connected realization concerns arbitrary realizable groups.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9073d3cf1fb51ddf1703a57d8ddf68cea82add7397cb05907bf68bf75868d98e",
+  "repository": "lean4human/L4H-20261211-024719-DDEA-CyclicOrderFiveGaloisGroupOfDominationPolynomial",
+  "reviewer_operation": "site-review-ezFl8IkZRvk0jrOGQC2HS82QDBbt1f4Te3BwLEO6XCc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement accounts for the arbitrary finite simple graph, domination of every outside vertex by an inside neighbor, the sum of all qualifying subsets with exponents equal to their sizes, the splitting field of the entire rational polynomial, and the positive existence claim for the order-five cyclic group. The Section 6 paragraph and Table 1 supply the independently stated case. Section 2 on page 3 and the opening of Section 4 supply the definitions. The conditional conclusion of Corollary 5.4 belongs to the source context.",
+  "source_digest": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062",
+  "target_id": "proposition"
+}

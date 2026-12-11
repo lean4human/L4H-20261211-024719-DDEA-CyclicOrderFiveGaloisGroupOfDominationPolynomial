@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G=(V,E)$",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a set $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-sets",
+      "lean_fragment": "    let dominates : Finset (Fin n) → Prop :=\n      fun S => ∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial of $G$ is\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "    let D : Polynomial ℚ :=\n      Finset.sum\n        (Finset.filter dominates (Finset.powerset (Finset.univ : Finset (Fin n))))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_G$ be the splitting field over $\\mathbb{Q}$ of $D(G,X)$.",
+      "id": "rational-splitting-field",
+      "lean_fragment": "    let D : Polynomial ℚ :=\n      Finset.sum\n        (Finset.filter dominates (Finset.powerset (Finset.univ : Finset (Fin n))))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    IsCyclic (Polynomial.Gal D) ∧ Nat.card (Polynomial.Gal D) = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple graph $G$ such that\n$$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong \\mathbb{Z}/5\\mathbb{Z}\\,?$$",
+      "id": "cyclic-order-five-existence",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let dominates : Finset (Fin n) → Prop :=\n      fun S => ∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u\n    letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)\n    let D : Polynomial ℚ :=\n      Finset.sum\n        (Finset.filter dominates (Finset.powerset (Finset.univ : Finset (Fin n))))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    IsCyclic (Polynomial.Gal D) ∧ Nat.card (Polynomial.Gal D) = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is undirected, loopless, and has no multiple edges. The vertex count is arbitrary, and disconnected graphs are allowed. The splitting field includes all roots of $D(G,X)$ and has base field $\\mathbb{Q}$.",
+      "id": "graph-and-field-assumptions",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let dominates : Finset (Fin n) → Prop :=\n      fun S => ∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u\n    letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)\n    let D : Polynomial ℚ :=\n      Finset.sum\n        (Finset.filter dominates (Finset.powerset (Finset.univ : Finset (Fin n))))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    IsCyclic (Polynomial.Gal D) ∧ Nat.card (Polynomial.Gal D) = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea8ba3a3ee1517b615a2608c179d329784f1fbe3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts every dominating vertex set by size and asks for a finite simple graph whose whole domination polynomial has a rational splitting-field Galois group that is cyclic of order five.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify the order-five case in Section 6 and prove the conditional obstruction in Corollary 5.4. M. R. Oboudi proposed the real-rootedness conjecture on which that obstruction depends.",
+      "motivation": "A finite simple graph realizing a cyclic group of order five over the rationals would answer the paper’s odd-order existence question affirmatively and would refute Oboudi’s conjecture on graphs with real-rooted domination polynomials.",
+      "statement": "For a finite simple graph $G=(V,E)$, a set $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$. The domination polynomial of $G$ is\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$\nLet $L_G$ be the splitting field over $\\mathbb{Q}$ of $D(G,X)$. Does there exist a finite simple graph $G$ such that\n$$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong \\mathbb{Z}/5\\mathbb{Z}\\,?$$",
+      "title": "Cyclic Galois group of order five for a domination polynomial"
+    },
+    "zh": {
+      "contribution": "Lean 按大小计入每一个支配集，询问是否存在有限简单图，使其整个支配多项式的分裂域在有理数域上的自同构群为五阶循环群。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在第六节明确列出五阶循环群的开放情形，并在推论 5.4 给出条件性排除。该推论所依赖的实根结构猜想由 M. R. Oboudi 提出。",
+      "motivation": "若有有限简单图的支配多项式在有理数域上的伽罗瓦群为五阶循环群，便能肯定回答论文的奇数阶存在性问题，并推翻 Oboudi 关于支配多项式仅有实根的图的结构猜想。",
+      "statement": "设 $G=(V,E)$ 是有限简单图。若 $V\\setminus S$ 中的每个顶点都在 $S$ 中有邻点，则称 $S\\subseteq V$ 为支配集。$G$ 的支配多项式为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\,\\text{为}\\,G\\,\\text{的支配集}}} X^{|S|}.$$\n令 $L_G$ 为 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域。是否存在有限简单图 $G$，使得\n$$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong \\mathbb{Z}/5\\mathbb{Z}\\,?$$",
+      "title": "支配多项式的伽罗瓦群能否是五阶循环群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024719-DDEA-CyclicOrderFiveGaloisGroupOfDominationPolynomial",
+  "review_scope": {
+    "boundary_cases": "The empty graph gives the constant polynomial one and has trivial Galois group. Repeated roots and rational linear factors leave the splitting field unchanged. Equation 10 gives the splitting-field compositum for disconnected graphs.",
+    "correspondence": {
+      "conclusion": "There exists such a graph whose whole domination polynomial has a rational splitting-field Galois group isomorphic to the cyclic group of order five.",
+      "correspondence": "Relabeling a finite vertex set by Fin n preserves adjacency and the sizes of dominating sets. The finite sum gives the prescribed polynomial, and cyclicity together with cardinality five specifies the group isomorphism.",
+      "definitions": "Section 4 defines domination by an inside neighbor for each outside vertex and counts the sets by size. Section 2 on page 3 defines the field generated by all roots and the automorphisms fixing the rationals.",
+      "hypotheses": "The graph is finite and simple. The vertex count may vary, disconnected graphs are allowed, and the proposition is unconditional.",
+      "reviewer": "site-review-ezFl8IkZRvk0jrOGQC2HS82QDBbt1f4Te3BwLEO6XCc",
+      "scope": "The frozen proposition captures the affirmative existence direction of the separately named order-five case. The odd-order question also accepts other witness groups, and the quintic-factor question concerns the splitting field of a factor.",
+      "source_statement": "Section 6 on page 16 explicitly names the cyclic group of order five among the unresolved groups for whole domination polynomials. Table 1 and its caption on page 17 confirm that its exclusion is conditional."
+    },
+    "dependencies": "The target imports Mathlib alone. The source correspondence uses Sections 2, 4 and 6. Oboudi’s conjecture is used only in the paper’s contextual conditional exclusion.",
+    "domains": "Natural vertex counts and simple graphs on Fin n cover all finite simple graphs up to relabeling. Polynomial coefficients and the base of the splitting field are rational.",
+    "nonvacuity": "The full vertex set always dominates, and it is the unique subset of maximal cardinality. Therefore the polynomial is monic and nonzero, and order five is a genuine condition on the existential graph witness.",
+    "preparer": "site-publication-ea8ba3a3ee1517b615a2608c179d329784f1fbe3",
+    "reviewer": "site-review-ezFl8IkZRvk0jrOGQC2HS82QDBbt1f4Te3BwLEO6XCc",
+    "source_sha256": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062",
+    "target_digest": "8e02da0ca0f646af7251da9bcd59414c4ed5096bf3b59c9ca44941e72bd85e81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, the paragraph immediately after Corollary 6.2, page 16, and Table 1, page 17. The general odd-order question is Question 4 in Section 5, page 15.",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify this order-five case as unresolved and prove a conditional obstruction in Corollary 5.4 based on Oboudi’s conjecture on real roots.",
+    "revision": "ea8ba3a3ee1517b615a2608c179d329784f1fbe3",
+    "sha256": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062"
+  },
+  "source_digest": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062",
+  "sources": {
+    "README.md": {
+      "sha256": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let dominates : Finset (Fin n) → Prop :=\n      fun S => ∀ v : Fin n, v ∉ S → ∃ u ∈ S, G.Adj v u\n    letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)\n    let D : Polynomial ℚ :=\n      Finset.sum\n        (Finset.filter dominates (Finset.powerset (Finset.univ : Finset (Fin n))))\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n    IsCyclic (Polynomial.Gal D) ∧ Nat.card (Polynomial.Gal D) = 5\n",
+    "state": "preparing",
+    "target_digest": "8e02da0ca0f646af7251da9bcd59414c4ed5096bf3b59c9ca44941e72bd85e81"
+  },
+  "target_id": "proposition"
+}
