@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024719-DDEA-CyclicOrderFiveGaloisGroupOfDominationPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G=(V,E)$, a set $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$. The domination polynomial of $G$ is\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$\nLet $L_G$ be the splitting field over $\\mathbb{Q}$ of $D(G,X)$. Does there exist a finite simple graph $G$ such that\n$$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong \\mathbb{Z}/5\\mathbb{Z}\\,?$$",
+          "title": "Cyclic Galois group of order five for a domination polynomial",
+          "value": "An affirmative answer would realize a nontrivial odd-order group as the Galois group of a domination polynomial and would disprove Oboudi’s conjecture on real roots."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单图。若 $V\\setminus S$ 中的每个顶点都在 $S$ 中有邻点，则称 $S\\subseteq V$ 为支配集。$G$ 的支配多项式为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\,\\text{为}\\,G\\,\\text{的支配集}}} X^{|S|}.$$\n令 $L_G$ 为 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域。是否存在有限简单图 $G$，使得\n$$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong \\mathbb{Z}/5\\mathbb{Z}\\,?$$",
+          "title": "支配多项式的伽罗瓦群能否是五阶循环群",
+          "value": "肯定答案将给出一个以非平凡奇数阶群为伽罗瓦群的支配多项式，并推翻 Oboudi 关于支配多项式实根的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, the paragraph immediately after Corollary 6.2, page 16, and Table 1, page 17. The general odd-order question is Question 4 in Section 5, page 15.",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify this order-five case as unresolved and prove a conditional obstruction in Corollary 5.4 based on Oboudi’s conjecture on real roots.",
+        "revision": "ea8ba3a3ee1517b615a2608c179d329784f1fbe3",
+        "sha256": "9e15fbfedfccb8423fa82673bfa7cb8bc8d3c5c709e47a714f85fffff148d062"
+      },
+      "state": "preparing",
+      "target_digest": "8e02da0ca0f646af7251da9bcd59414c4ed5096bf3b59c9ca44941e72bd85e81"
+    }
+  }
 }
